@@ -1,0 +1,65 @@
+int button = 11;
+bool manualMode = false;
+
+void setup() {
+  for(int i=2; i<=10; i++){
+    pinMode(i, OUTPUT);
+  }
+  pinMode(button, INPUT_PULLUP);
+}
+
+void loop() {
+
+  if(digitalRead(button) == LOW){
+    manualMode = !manualMode;
+    delay(3000);
+  }
+
+  if(manualMode == false){
+    trafficCycle();
+  } else {
+    allRed();
+  }
+}
+
+void trafficCycle(){
+
+  // -------- SET 1 GREEN --------
+  allRed();
+  digitalWrite(4, HIGH);   
+  digitalWrite(2, LOW);    
+  delay(3000);
+
+  digitalWrite(4, LOW);
+  digitalWrite(3, HIGH);   
+  delay(3000);
+  digitalWrite(3, LOW);
+
+  // -------- SET 2 GREEN --------
+  allRed();
+  digitalWrite(7, HIGH);  
+  digitalWrite(5, LOW);
+  delay(3000);
+
+  digitalWrite(7, LOW);
+  digitalWrite(6, HIGH);   
+  delay(3000);
+  digitalWrite(6, LOW);
+
+  // -------- SET 3 GREEN --------
+  allRed();
+  digitalWrite(10, HIGH);  
+  digitalWrite(8, LOW);
+  delay(3000);
+
+  digitalWrite(10, LOW);
+  digitalWrite(9, HIGH);   
+  delay(3000);
+  digitalWrite(9, LOW);
+}
+
+void allRed(){
+  digitalWrite(2, HIGH);
+  digitalWrite(5, HIGH);
+  digitalWrite(8, HIGH);
+}
